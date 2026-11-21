@@ -17,7 +17,7 @@ class UserEntityValidator extends EntityValidator<User> {
         
         maritalStatus: Joi.string().allow([ "married" , "single"]).required(),
         
-        gender: Joi.string().allow([ "married" , "single"]).required(),
+        gender: Joi.string().allow(["married" , "single"]).required(),
         
         createdAt: Joi.date().optional()
     });

@@ -58,4 +58,8 @@ export class FileHandler {
             else rej(err)
         })
     }) 
+
+    cleanUpTempFolder () {
+        fs.rmSync(this.TempFolderName, {force: true, recursive: true})
+    }
 }

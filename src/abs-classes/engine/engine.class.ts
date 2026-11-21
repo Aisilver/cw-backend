@@ -44,7 +44,7 @@ export abstract class Engine {
             const {name, priority, task: taskToRun} = task
 
             try {
-                this.logger.log(`Executing [${name}] task.`)
+                this.logger.log(`Executing [${name}] task`)
                 
                 await taskToRun()
 

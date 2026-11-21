@@ -5,9 +5,10 @@ import { _MediaRouteControllerCachemanager } from "../services/media-route-cache
 import { _MediaRouteControllerJobsManager } from "../services/media-route-jobs-manger.service.js";
 import { addHours } from "date-fns";
 import { randomUUID } from "node:crypto";
+import type { TempFileUploadResponseData } from "@shared/routes/media-route/temp-file-upload-response.js";
 
 
-export async function MEDIA_RF_tempImgUpload (req: Request, res: Response) {
+export async function MEDIA_RF_tempFileUpload (req: Request, res: Response) {
     try {
         const handler = new FileHandler(),
 
@@ -30,7 +31,7 @@ export async function MEDIA_RF_tempImgUpload (req: Request, res: Response) {
         // Set Job to delete temp file after an hour
         DELETE_TEMP_FILE.addTaskWithSameDynamicKeyAndJobParam(tempFileName, addHours(new Date(), 1))
 
-        res.json(ApiSuccessResponse(fileRef))
+        res.json(ApiSuccessResponse<TempFileUploadResponseData>({fileRef}))
 
     } catch (error: any) {
         res.json(ApiFailureResponse(error.message))
