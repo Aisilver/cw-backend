@@ -15,4 +15,4 @@ class AuthenticationRouteController extends RouteController {
     }
 }
  
-export const _AuthenticationRouteController = new AuthenticationRouteController("AuthRouteController") 
+export const _AuthenticationRouteController = new AuthenticationRouteController("AuthRouteController")

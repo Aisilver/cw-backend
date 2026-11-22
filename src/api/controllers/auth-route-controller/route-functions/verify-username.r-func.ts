@@ -2,6 +2,7 @@ import type { Request, Response } from "express";
 import { ApiFailureResponse, ApiSuccessResponse } from "../../../functions/api-response.func.js";
 import Joi from "joi";
 import { _CollectionsManager } from "../../../../database/classes/collections-manager.class.js";
+import type { ItExists } from "@shared/common/it-exists.js";
 
 export async function AUTH_RF_verifyUsername (req: Request, res: Response) {
     try {
@@ -11,9 +12,7 @@ export async function AUTH_RF_verifyUsername (req: Request, res: Response) {
 
         const foundAccount = await _CollectionsManager.collection("account").findOne({username}, {projection: {_id: 1}})
 
-        console.log(foundAccount)
-
-        res.json(ApiSuccessResponse({exists: foundAccount != null}))
+        res.json(ApiSuccessResponse<ItExists>({exists: foundAccount != null}))
 
     } catch (error: any) {
         res.json(ApiFailureResponse(error.message))
