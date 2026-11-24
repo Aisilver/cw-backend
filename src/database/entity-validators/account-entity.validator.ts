@@ -9,7 +9,9 @@ class AccountEntityValidator extends EntityValidator<Account> {
         
         userName: Joi.string().required(),
 
-        password: Joi.string().required()
+        password: Joi.string().required(),
+        
+        createdAt: Joi.date().default(() => new Date())
     });
 }
 

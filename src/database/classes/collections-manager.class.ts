@@ -8,7 +8,7 @@ class CollectionsManager {
         
         teachers: true,
 
-        account: true,
+        accounts: true,
         
         parents: true,
 
@@ -16,7 +16,7 @@ class CollectionsManager {
  
         students: true,
 
-        media: true,
+        medias: true,
 
         lessons: true,
 

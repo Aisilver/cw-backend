@@ -7,11 +7,11 @@ class UserEntityValidator extends EntityValidator<User> {
     protected schemaValidationObj: Joi.ObjectSchema<User & EntityBase> = Joi.object({
         _id: Joi.string().optional(),
         
-        firstName: Joi.string().required(),
+        firstName: Joi.string().lowercase().required(),
         
-        lastName: Joi.string().required(),
+        lastName: Joi.string().lowercase().required(),
         
-        middleName: Joi.string().optional(),
+        middleName: Joi.string().lowercase().optional(),
         
         accountId: Joi.string().optional(),
         
@@ -19,7 +19,7 @@ class UserEntityValidator extends EntityValidator<User> {
         
         gender: Joi.string().allow("male" , "female").required(),
         
-        createdAt: Joi.date().optional()
+        createdAt: Joi.date().default(() => new Date()).optional()
     });
 }
 

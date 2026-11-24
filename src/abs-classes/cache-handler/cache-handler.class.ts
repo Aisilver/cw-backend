@@ -33,9 +33,9 @@ export abstract class CacheManager {
         keyExtParser = (keyExtension?: string) => keyExtension ? this.CacheClient.makeGroupedKey(itemBaseKey, keyExtension) : itemBaseKey
 
         return {
-            get: (keyExtension?: string) => this.CacheClient.get(keyExtParser(keyExtension)),
+            get: (keyExtension?: string) => this.CacheClient.get<Item>(keyExtParser(keyExtension)),
 
-            set: (item: Item, keyExtension?: string) => this.CacheClient.set(keyExtParser(keyExtension), item, ttl),
+            set: (item: Item, key?: string) => this.CacheClient.set(keyExtParser(key), item, ttl),
 
             exists: (keyExtension?: string) => this.hasKey(keyExtParser(keyExtension))
         }

@@ -40,6 +40,8 @@ export class FileHandler {
         
         newFileName = path.join(this.UploadFolderName, filename)
 
+        if(!this.folderExists(this.UploadFolderName)) this.createFolder(this.UploadFolderName)
+
         fs.rename(oldFileName, newFileName, err => {
             if(err) rej(err)
 

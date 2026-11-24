@@ -10,7 +10,7 @@ export async function AUTH_RF_verifyUsername (req: Request, res: Response) {
 
         if(error) throw error
 
-        const foundAccount = await _CollectionsManager.collection("account").findOne({username}, {projection: {_id: 1}})
+        const foundAccount = await _CollectionsManager.collection("accounts").findOne({userName: username}, {projection: {_id: 1}})
 
         res.json(ApiSuccessResponse<ItExists>({exists: foundAccount != null}))
 

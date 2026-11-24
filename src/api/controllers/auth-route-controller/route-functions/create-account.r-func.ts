@@ -6,11 +6,15 @@ import { _ACCOUNT_ENTITY_VALIDATOR } from "../../../../database/entity-validator
 import { _USER_ENTITY_VALIDATOR } from "../../../../database/entity-validators/user-entity.validator.js";
 import type { Roles } from "@shared/common/roles-type.js";
 import { _CollectionsManager } from "../../../../database/classes/collections-manager.class.js";
-import type { Account } from "@shared/entities/account.entity.js";
+import { _AuthRouteCTRLEventService } from "../services/auth-route-ctrl-events.service.js";
+import { AuthControllerService } from "../services/auth-route-ctrl.service.js";
+import type { AccountEntity } from "../../../../global-types/mongo-entity.types.js";
 
 export async function AUTH_createAccount(req: Request, res: Response) {
     try {
-        const {value: payload, error} = Joi.object<SignUpRequestPayload>({
+        const authCtrlService = new AuthControllerService(),
+        
+        {value: payload, error} = Joi.object<SignUpRequestPayload>({
             account: _ACCOUNT_ENTITY_VALIDATOR.SchemaObject.required(),
 
             user: _USER_ENTITY_VALIDATOR.SchemaObject.required(),
@@ -26,20 +30,14 @@ export async function AUTH_createAccount(req: Request, res: Response) {
 
         const {insertedId: userid} = await _CollectionsManager.collection("users").insertOne(user);
 
-        (account as Account).userId = userid.toHexString()
+        (account as AccountEntity).userId = userid
 
-        const {insertedId: accountId} = await _CollectionsManager.collection("account").insertOne({})
+        const {insertedId: accountId} = await _CollectionsManager.collection("accounts").insertOne(account)
 
-        switch(role as Roles) {
-            case "parent": await _CollectionsManager.collection("parents").insertOne({accountId: accountId.toHexString()})
-                break
-            case "student": await _CollectionsManager.collection("students").insertOne({accountId: accountId.toHexString()})
-                break
-            case "teacher": await _CollectionsManager.collection("teachers").insertOne({accountId: accountId.toHexString()})
-                break
-        }
+        await authCtrlService.userRoleAssignment(accountId, role)
 
-         
+        if(profileImageRef)
+            _AuthRouteCTRLEventService.triggerUserRoleAssignmentEvent({accountId, fileRef: profileImageRef})
         
         res.json(ApiSuccessResponse())
 
