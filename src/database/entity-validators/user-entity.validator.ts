@@ -4,9 +4,7 @@ import type { EntityBase } from "@shared/entities/common/entity-base.js";
 import type { User } from "@shared/entities/user.entity.js";
 
 class UserEntityValidator extends EntityValidator<User> {
-    protected schemaValidationObj: Joi.ObjectSchema<User & EntityBase> = Joi.object({
-        _id: Joi.string().optional(),
-        
+    protected schemaValidationObj: Joi.ObjectSchema<User & EntityBase> = Joi.object({        
         firstName: Joi.string().lowercase().required(),
         
         lastName: Joi.string().lowercase().required(),
@@ -17,9 +15,7 @@ class UserEntityValidator extends EntityValidator<User> {
         
         maritalStatus: Joi.string().allow("married" , "single").required(),
         
-        gender: Joi.string().allow("male" , "female").required(),
-        
-        createdAt: Joi.date().default(() => new Date()).optional()
+        gender: Joi.string().allow("male" , "female").required()
     });
 }
 

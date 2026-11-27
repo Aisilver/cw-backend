@@ -30,14 +30,16 @@ export abstract class CacheManager {
     protected SingleKeyItem <Item> (primaryKey: string, ttl: number) {
         const itemBaseKey = this.CacheClient.makeGroupedKey(this.namespace, primaryKey),
 
-        keyExtParser = (keyExtension?: string) => keyExtension ? this.CacheClient.makeGroupedKey(itemBaseKey, keyExtension) : itemBaseKey
+        keyBuilder = (key: string) => this.CacheClient.makeGroupedKey(itemBaseKey, key)
 
         return {
-            get: (keyExtension?: string) => this.CacheClient.get<Item>(keyExtParser(keyExtension)),
+            get: (key: string) => this.CacheClient.get<Item>(keyBuilder(key)),
 
-            set: (item: Item, key?: string) => this.CacheClient.set(keyExtParser(key), item, ttl),
+            set: (item: Item, key: string) => this.CacheClient.set(keyBuilder(key), item, ttl),
 
-            exists: (keyExtension?: string) => this.hasKey(keyExtParser(keyExtension))
+            delete: (key: string) => this.deleteItem(keyBuilder(key)),
+
+            exists: (key: string) => this.hasKey(keyBuilder(key))
         }
     }
 

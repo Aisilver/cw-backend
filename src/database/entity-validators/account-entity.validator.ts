@@ -5,13 +5,11 @@ import Joi from "joi";
 
 class AccountEntityValidator extends EntityValidator<Account> {
     protected schemaValidationObj: Joi.ObjectSchema<Account & EntityBase> = Joi.object({
-        _id: Joi.string().optional(),
+        type: Joi.string().allow("dependant", "primary"),
         
         userName: Joi.string().required(),
 
-        password: Joi.string().required(),
-        
-        createdAt: Joi.date().default(() => new Date())
+        password: Joi.string().required(),        
     });
 }
 
