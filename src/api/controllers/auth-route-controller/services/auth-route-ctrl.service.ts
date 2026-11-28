@@ -16,10 +16,11 @@ const {ENV} = process.env,
 {WEEK_MS} = TIME_CONSTANT,
 
 {REFRESH_TOKEN_KEY} = API_COOKIES_KEY_CONSTANT
+
 export class AuthControllerService {
     private jwtConfig = new JWTConfigurator()
     
-    setRefreshTokenIntoResponseCookie (res: Response, refreshToken: string) {
+    private setRefreshTokenIntoResponseCookie (res: Response, refreshToken: string) {
         res.cookie(REFRESH_TOKEN_KEY, refreshToken, 
             {
                 httpOnly: true, 
