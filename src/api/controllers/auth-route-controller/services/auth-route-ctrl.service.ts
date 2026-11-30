@@ -1,5 +1,3 @@
-import type { Roles } from "@shared/common/roles-type.js";
-import { ObjectId, type InsertOneResult } from "mongodb";
 import { _CollectionsManager } from "../../../../database/classes/collections-manager.class.js";
 import { config } from "dotenv";
 import { API_COOKIES_KEY_CONSTANT } from "../../../../constants/api-cookies-keys.const.js";
@@ -38,41 +36,12 @@ export class AuthControllerService {
     
         newRefreshToken = this.jwtConfig.generateRefreshToken({userId, accountId})
     
-        _AuthControllerCacheService.REFRESH__TOKENS.delete(userId)
+        _AuthControllerCacheService.REFRESH_TOKENS.delete(userId)
 
-        _AuthControllerCacheService.REFRESH__TOKENS.set(newRefreshToken, userId)
+        _AuthControllerCacheService.REFRESH_TOKENS.set(newRefreshToken, userId)
 
         this.setRefreshTokenIntoResponseCookie(res, newRefreshToken)
 
         return newAccessToken
-    }
-
-    async userRoleAssignment (accountId: ObjectId, role: Roles) {
-        let insertResult!: InsertOneResult
-
-        switch(role as Roles) {
-            case "parent": insertResult = await _CollectionsManager.collection("parents").insertOne({accountId: accountId})
-                break
-            case "student": insertResult = await _CollectionsManager.collection("students").insertOne({accountId: accountId})
-                break
-            case "teacher": insertResult = await _CollectionsManager.collection("teachers").insertOne({accountId: accountId})
-                break
-        }
-
-        const {insertedId: insertedRoleId} = insertResult
-
-        const {matchedCount, modifiedCount} = await _CollectionsManager.collection("accounts").updateOne(
-            {_id: new ObjectId(accountId)},
-
-            {$set: {
-                studentId: role == "student" ? insertedRoleId : undefined,
-
-                parentId: role == "parent" ? insertedRoleId : undefined,
-                
-                teacherId: role == "teacher" ? insertedRoleId : undefined
-            }}
-        )
-
-        if(!matchedCount || !modifiedCount) throw Error("Failed to update account")
     }
 }

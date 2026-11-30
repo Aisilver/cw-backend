@@ -10,6 +10,8 @@ import { MongoHelper } from "../../../../classes/mongo-helper/mongo-helper.class
 import type { AccountEntity, UserEntity } from "../../../../global-types/mongo-entity.types.js";
 import type { SigninResponseData } from "@shared/routes/auth-route/sign-in-response-data.type.js";
 import { AuthControllerService } from "../services/auth-route-ctrl.service.js";
+import { _MainServerService } from "../../../../services/server.service.js";
+import { ObjectId } from "mongodb";
 
 
 export async function AUTH_RF_login (req: Request, res: Response) {
@@ -17,6 +19,8 @@ export async function AUTH_RF_login (req: Request, res: Response) {
         const mongoHelper = new MongoHelper(),
 
         service = new AuthControllerService(),
+
+        {CACHED_ACCOUNTS} = _MainServerService,
         
         {error, value: loginCred} = Joi.object<SigninCredentials>({
             username: Joi.string().required(),
@@ -54,8 +58,6 @@ export async function AUTH_RF_login (req: Request, res: Response) {
         
         ]).next() as (AccountEntity | null)
 
-        console.log(foundAccount, loginCred)
-
         if(!foundAccount || foundAccount.password !== password) throw Error("username or password is incorrect")
 
         const jwtPayload = {
@@ -63,7 +65,13 @@ export async function AUTH_RF_login (req: Request, res: Response) {
             userId: (foundAccount.user as UserEntity)._id.toHexString()
         },
         
-        accessToken = await service.setResponseRefeshTokenAndGetAccessToken(res, jwtPayload)
+        accessToken = service.setResponseRefeshTokenAndGetAccessToken(res, jwtPayload)
+
+        CACHED_ACCOUNTS.findAndPop(acct => new ObjectId(acct._id) == foundAccount._id)
+
+        CACHED_ACCOUNTS.add(foundAccount)
+
+        console.log(CACHED_ACCOUNTS.get())
 
         res.json(ApiSuccessResponse<SigninResponseData>({account: foundAccount, auth_key: accessToken}))
 

@@ -19,19 +19,11 @@ declare global {
 
             PRIMARY_FRONTEND_DOMAIN: string;
 
-            //# REDIS
-
-            REDIS_URL: string;
-
             //# DATABASE
 
             MONGO_URL: string;
 
             DATABASE: string;
-
-            // # EMAIL 
-
-            RESEND_API_KEY: string;
         }
 
     }

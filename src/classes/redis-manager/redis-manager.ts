@@ -13,7 +13,7 @@ export class RedisManager {
         this.deleteCachedDataByTimeout(key, ttlSeconds)
     }
 
-    async get<T = unknown>(key: string){
+    get<T = unknown>(key: string){
         const data = this.REDIS.get(key)
 
         if(!data) return null

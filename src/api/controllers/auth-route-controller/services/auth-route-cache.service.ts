@@ -6,7 +6,7 @@ const {WEEK} = TIME_CONSTANT
 class AuthControllerCacheService extends CacheManager {
     protected namespace: string = "auth-ctrl";
 
-    REFRESH__TOKENS = this.SingleKeyItem<string>("refresh-tokens", WEEK)
+    REFRESH_TOKENS = this.SingleKeyItem<string>("refresh-tokens", WEEK)
 }
 
 export const _AuthControllerCacheService = new AuthControllerCacheService()

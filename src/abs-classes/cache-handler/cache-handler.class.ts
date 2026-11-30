@@ -4,16 +4,6 @@ export abstract class CacheManager {
 
     protected abstract namespace: string
 
-    private async findInCollection<Item> (collection_key: string, predicate: (item: Item) => boolean) {
-        const collectionItems = await _RedisManger.get<Item[]>(collection_key) ?? []
-
-        return {
-            collectionItems,
-
-            itemIndex: collectionItems.findIndex(item => predicate(item)),
-        }
-    }
-
     protected SingleKeyItem <Item> (primaryKey: string, ttl: number) {
         const itemBaseKey = _RedisManger.makeGroupedKey(this.namespace, primaryKey),
 
@@ -32,7 +22,17 @@ export abstract class CacheManager {
 
     protected SingleKeyCollection <Item>(collection_cache_key_name: string, ttl: number) {
         
-        const collection_key = _RedisManger.makeGroupedKey(this.namespace, collection_cache_key_name)
+        const collection_key = _RedisManger.makeGroupedKey(this.namespace, collection_cache_key_name),
+
+        findInCollection = <Item> (key: string, predicate: (item: Item) => boolean) => {
+            const collectionItems = _RedisManger.get<Item[]>(key) ?? []
+                
+            return {
+                collectionItems,
+            
+                itemIndex: collectionItems.findIndex(item => predicate(item)),
+            }
+        }
 
         return {
             set: (items: Item[]) => _RedisManger.set(collection_key, items, ttl),
@@ -40,15 +40,15 @@ export abstract class CacheManager {
             get: () => _RedisManger.get<Item[]>(collection_key),
             
             add: async (item: Item) => {
-                const savedItems = await _RedisManger.get<Item[]>(collection_key) ?? []
+                const savedItems = _RedisManger.get<Item[]>(collection_key) ?? []
                     
                 savedItems.push(item)
 
-                await _RedisManger.set(collection_key, savedItems, ttl)
+                _RedisManger.set(collection_key, savedItems, ttl)
             },
 
             findAndPop: async (predicate: (item: Item) => boolean) => {
-                const {collectionItems, itemIndex} = await this.findInCollection(collection_key, predicate)
+                const {collectionItems, itemIndex} = findInCollection(collection_key, predicate)
 
                 if(itemIndex < 0) return undefined
 
@@ -56,23 +56,23 @@ export abstract class CacheManager {
 
                 collectionItems.splice(itemIndex, 1)
 
-                await _RedisManger.set(collection_key, collectionItems, ttl)
+                _RedisManger.set(collection_key, collectionItems, ttl)
 
                 return foundItem
             },
 
             findAndReplace: async (predicate: (item: Item) => boolean, ...newItems: Item[]) => {
-                const {collectionItems, itemIndex} = await this.findInCollection(collection_key, predicate)
+                const {collectionItems, itemIndex} = findInCollection(collection_key, predicate)
 
-                if(itemIndex < 0) return undefined
+                if(itemIndex < 0) return
 
                 collectionItems.splice(itemIndex, 1, ...newItems) 
 
-                await _RedisManger.set(collection_key, collectionItems, ttl)
+                _RedisManger.set(collection_key, collectionItems, ttl)
             },
 
             find: async (predicate: (item: Item) => boolean) => {
-                const list = await _RedisManger.get<Item[]>(collection_key) ?? []
+                const list = _RedisManger.get<Item[]>(collection_key) ?? []
                 
                 for (const element of list) {
                     if(predicate(element)) return element

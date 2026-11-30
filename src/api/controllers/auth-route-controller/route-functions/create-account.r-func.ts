@@ -7,14 +7,11 @@ import { _USER_ENTITY_VALIDATOR } from "../../../../database/entity-validators/u
 import type { Roles } from "@shared/common/roles-type.js";
 import { _CollectionsManager } from "../../../../database/classes/collections-manager.class.js";
 import { _AuthRouteCTRLEventService } from "../services/auth-route-ctrl-events.service.js";
-import { AuthControllerService } from "../services/auth-route-ctrl.service.js";
 import type { AccountEntity } from "../../../../global-types/mongo-entity.types.js";
 
 export async function AUTH_createAccount(req: Request, res: Response) {
     try {
-        const authCtrlService = new AuthControllerService(),
-        
-        {value: payload, error} = Joi.object<SignUpRequestPayload>({
+        const {value: payload, error} = Joi.object<SignUpRequestPayload>({
             account: _ACCOUNT_ENTITY_VALIDATOR.SchemaObject.required(),
 
             user: _USER_ENTITY_VALIDATOR.SchemaObject.required(),
@@ -34,10 +31,10 @@ export async function AUTH_createAccount(req: Request, res: Response) {
 
         const {insertedId: accountId} = await _CollectionsManager.collection("accounts").insertOne(account)
 
-        await authCtrlService.userRoleAssignment(accountId, role)
+        _AuthRouteCTRLEventService.triggerUserRoleAssignmentEvent({accountId, role})
 
         if(profileImageRef)
-            _AuthRouteCTRLEventService.triggerUserRoleAssignmentEvent({accountId, fileRef: profileImageRef})
+            _AuthRouteCTRLEventService.triggerUserProfileImageSaveEvent({accountId, fileRef: profileImageRef})
         
         res.json(ApiSuccessResponse())
 

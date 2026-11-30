@@ -1,5 +1,6 @@
 import { CacheManager } from "../abs-classes/cache-handler/cache-handler.class.js";
 import { TIME_CONSTANT } from "../constants/time-in-seconds.const.js";
+import type { AccountEntity } from "../global-types/mongo-entity.types.js";
 
 const { DAY } = TIME_CONSTANT
 
@@ -27,7 +28,7 @@ class MainServerService extends CacheManager {
         return `${this.HTTP_PREFIX}${SERVER_DOMAIN}`
     }
 
-    CACHED_ACCOUNTS = this.SingleKeyCollection<string>("online-users", DAY * 7)
+    CACHED_ACCOUNTS = this.SingleKeyCollection<AccountEntity>("online-users", DAY * 7)
 }
 
 export const _MainServerService = new MainServerService()
