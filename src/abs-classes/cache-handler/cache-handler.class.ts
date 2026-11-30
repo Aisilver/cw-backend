@@ -1,20 +1,11 @@
-import { _RedisManger, type RedisManager } from "../../classes/redis-manager/redis-manager.js"
+import { _RedisManger } from "../../classes/redis-manager/redis-manager.js"
 
 export abstract class CacheManager {
-    private CacheClient: RedisManager
 
     protected abstract namespace: string
 
-    private get REDIS () {
-        return this.CacheClient.REDIS
-    }
-
-    constructor() {
-        this.CacheClient = _RedisManger
-    }
-
     private async findInCollection<Item> (collection_key: string, predicate: (item: Item) => boolean) {
-        const collectionItems = await this.CacheClient.get<Item[]>(collection_key) ?? []
+        const collectionItems = await _RedisManger.get<Item[]>(collection_key) ?? []
 
         return {
             collectionItems,
@@ -23,41 +14,37 @@ export abstract class CacheManager {
         }
     }
 
-    private hasKey = async (key: string) => await this.REDIS.exists(key) > 0
-
-    private deleteItem = async (key: string) => await this.REDIS.del(key)
-
     protected SingleKeyItem <Item> (primaryKey: string, ttl: number) {
-        const itemBaseKey = this.CacheClient.makeGroupedKey(this.namespace, primaryKey),
+        const itemBaseKey = _RedisManger.makeGroupedKey(this.namespace, primaryKey),
 
-        keyBuilder = (key: string) => this.CacheClient.makeGroupedKey(itemBaseKey, key)
+        keyBuilder = (key: string) => _RedisManger.makeGroupedKey(itemBaseKey, key)
 
         return {
-            get: (key: string) => this.CacheClient.get<Item>(keyBuilder(key)),
+            get: (key: string) => _RedisManger.get<Item>(keyBuilder(key)),
 
-            set: (item: Item, key: string) => this.CacheClient.set(keyBuilder(key), item, ttl),
+            set: (item: Item, key: string) => _RedisManger.set(keyBuilder(key), item, ttl),
 
-            delete: (key: string) => this.deleteItem(keyBuilder(key)),
+            delete: (key: string) => _RedisManger.delete(keyBuilder(key)),
 
-            exists: (key: string) => this.hasKey(keyBuilder(key))
+            exists: (key: string) => _RedisManger.delete(keyBuilder(key))
         }
     }
 
     protected SingleKeyCollection <Item>(collection_cache_key_name: string, ttl: number) {
         
-        const collection_key = this.CacheClient.makeGroupedKey(this.namespace, collection_cache_key_name)
+        const collection_key = _RedisManger.makeGroupedKey(this.namespace, collection_cache_key_name)
 
         return {
-            set: (items: Item[]) => this.CacheClient.set(collection_key, items, ttl),
+            set: (items: Item[]) => _RedisManger.set(collection_key, items, ttl),
             
-            get: () => this.CacheClient.get<Item[]>(collection_key),
+            get: () => _RedisManger.get<Item[]>(collection_key),
             
             add: async (item: Item) => {
-                const savedItems = await this.CacheClient.get<Item[]>(collection_key) ?? []
+                const savedItems = await _RedisManger.get<Item[]>(collection_key) ?? []
                     
                 savedItems.push(item)
 
-                await this.CacheClient.set(collection_key, savedItems, ttl)
+                await _RedisManger.set(collection_key, savedItems, ttl)
             },
 
             findAndPop: async (predicate: (item: Item) => boolean) => {
@@ -69,7 +56,7 @@ export abstract class CacheManager {
 
                 collectionItems.splice(itemIndex, 1)
 
-                await this.CacheClient.set(collection_key, collectionItems, ttl)
+                await _RedisManger.set(collection_key, collectionItems, ttl)
 
                 return foundItem
             },
@@ -81,11 +68,11 @@ export abstract class CacheManager {
 
                 collectionItems.splice(itemIndex, 1, ...newItems) 
 
-                await this.CacheClient.set(collection_key, collectionItems, ttl)
+                await _RedisManger.set(collection_key, collectionItems, ttl)
             },
 
             find: async (predicate: (item: Item) => boolean) => {
-                const list = await this.CacheClient.get<Item[]>(collection_key) ?? []
+                const list = await _RedisManger.get<Item[]>(collection_key) ?? []
                 
                 for (const element of list) {
                     if(predicate(element)) return element
@@ -94,9 +81,9 @@ export abstract class CacheManager {
                 return null
             },
 
-            exists: () => this.hasKey(collection_key),
+            exists: () => _RedisManger.exists(collection_key),
 
-            delete: () => this.deleteItem(collection_key)
+            delete: () => _RedisManger.delete(collection_key)
         }
     }
 }

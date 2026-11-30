@@ -31,16 +31,16 @@ export class AuthControllerService {
         )
     }
 
-    async setResponseRefeshTokenAndGetAccessToken (res: Response, payload: ApiJWTPayload) {
+    setResponseRefeshTokenAndGetAccessToken (res: Response, payload: ApiJWTPayload) {
         const {userId, accountId} = payload,
         
         newAccessToken = this.jwtConfig.generateAccessToken({userId, accountId}),
     
         newRefreshToken = this.jwtConfig.generateRefreshToken({userId, accountId})
     
-        await _AuthControllerCacheService.REFRESH__TOKENS.delete(userId)
+        _AuthControllerCacheService.REFRESH__TOKENS.delete(userId)
 
-        await _AuthControllerCacheService.REFRESH__TOKENS.set(newRefreshToken, userId)
+        _AuthControllerCacheService.REFRESH__TOKENS.set(newRefreshToken, userId)
 
         this.setRefreshTokenIntoResponseCookie(res, newRefreshToken)
 

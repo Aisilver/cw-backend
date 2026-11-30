@@ -25,14 +25,6 @@ class BootstrapEngine extends Engine {
         })
 
         this.registerInitTask({
-            name: "redis setup",
-            priority: "critical",
-            async task(){
-                await _RedisManger.initializeRedis()
-            }
-        })
-
-        this.registerInitTask({
             name: "database bootstrap",
             priority: "critical",
             async task() {
