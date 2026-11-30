@@ -5,7 +5,6 @@ import { _CollectionsManager } from "../database/classes/collections-manager.cla
 import { _DatabaseManger } from "../database/classes/database-manager.class.js";
 import { _MainServerService } from "../services/server.service.js";
 import { BOOTSTRAP_FUNC_envVariblesValiation } from "./bootstrap-functions/env-variables-validation.btrsp_func.js";
-import { _ResendManager } from "../classes/resend-manager/resend-manager.class.js";
 import { FileHandler } from "../classes/file-handler/file-handler.class.js";
 
 config()
@@ -46,14 +45,6 @@ class BootstrapEngine extends Engine {
             priority: "critical",
             async task () {
                 await _CollectionsManager.InitializeCollections()
-            }
-        })
-
-        this.registerInitTask({
-            name: "resend email initialization",
-            priority: ENV == "production" ? "critical" : "passive",
-            async task() {
-                await _ResendManager.Initialize()
             }
         })
     }

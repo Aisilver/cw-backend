@@ -7,6 +7,8 @@
     "prebuild-dev": "powershell -ExecutionPolicy Bypass -File ./scripts/fetch-types.ps1",
     "dev": "nodemon dist/init.js",
     "watch": "npm run prebuild-dev && npx tsc --watch",
+    "build": "npx tsc",
+    "start": "node dist/init.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
