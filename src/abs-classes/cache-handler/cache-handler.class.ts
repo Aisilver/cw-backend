@@ -39,7 +39,7 @@ export abstract class CacheManager {
             
             get: () => _RedisManger.get<Item[]>(collection_key),
             
-            add: async (item: Item) => {
+            add: (item: Item) => {
                 const savedItems = _RedisManger.get<Item[]>(collection_key) ?? []
                     
                 savedItems.push(item)
@@ -47,7 +47,7 @@ export abstract class CacheManager {
                 _RedisManger.set(collection_key, savedItems, ttl)
             },
 
-            findAndPop: async (predicate: (item: Item) => boolean) => {
+            findAndPop: (predicate: (item: Item) => boolean) => {
                 const {collectionItems, itemIndex} = findInCollection(collection_key, predicate)
 
                 if(itemIndex < 0) return undefined
@@ -61,7 +61,7 @@ export abstract class CacheManager {
                 return foundItem
             },
 
-            findAndReplace: async (predicate: (item: Item) => boolean, ...newItems: Item[]) => {
+            findAndReplace: (predicate: (item: Item) => boolean, ...newItems: Item[]) => {
                 const {collectionItems, itemIndex} = findInCollection(collection_key, predicate)
 
                 if(itemIndex < 0) return
@@ -71,7 +71,7 @@ export abstract class CacheManager {
                 _RedisManger.set(collection_key, collectionItems, ttl)
             },
 
-            find: async (predicate: (item: Item) => boolean) => {
+            find: (predicate: (item: Item) => boolean) => {
                 const list = _RedisManger.get<Item[]>(collection_key) ?? []
                 
                 for (const element of list) {

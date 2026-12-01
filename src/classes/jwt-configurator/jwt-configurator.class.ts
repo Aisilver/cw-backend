@@ -21,10 +21,14 @@ export class JWTConfigurator {
     }
 
     generateAccessToken (payload: ApiJWTPayload) {
-        return jwt.sign(payload, ACCESS_TOKEN_SECRET_KEY, {expiresIn: `15m`})
+        const {accountId, userId} = payload
+
+        return jwt.sign({accountId, userId}, ACCESS_TOKEN_SECRET_KEY, {expiresIn: `15m`})
     }
 
     generateRefreshToken (payload: ApiJWTPayload) {
-        return jwt.sign(payload, REFRESH_TOKEN_SECRET_KEY, {expiresIn: `7d`})
+        const {accountId, userId} = payload
+
+        return jwt.sign({accountId, userId}, REFRESH_TOKEN_SECRET_KEY, {expiresIn: `7d`})
     }
 }

@@ -25,4 +25,8 @@ export class MongoHelper {
             preserveNullAndEmptyArrays: true
         }
     }
+
+    MatchBuilder<Collection> (query: Partial<Collection>) {
+        return query
+    }
 }
