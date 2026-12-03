@@ -5,7 +5,7 @@ import path from "path";
 export class FileHandler {
     private TempFolderName = "temp"
 
-    private UploadFolderName = "upload"
+    UploadFolderName = "upload"
     
     private folderExists (name: string) {
         return fs.existsSync(name)

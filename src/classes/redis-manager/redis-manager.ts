@@ -45,7 +45,7 @@ export class RedisManager {
     }
 
     private deleteCachedDataByTimeout (cacheKey: string, ttl: number) {
-        setTimeout(() => this.delete(cacheKey), ttl)
+        setTimeout(() => this.delete(cacheKey), (ttl * 1000))
     }
 }
 
