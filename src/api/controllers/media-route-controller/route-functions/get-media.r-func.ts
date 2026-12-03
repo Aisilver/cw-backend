@@ -13,8 +13,6 @@ export async function MEDIA_RF_getMedia (req: Request, res: Response) {
 
         const pathToFile = path.resolve(fileHandler.UploadFolderName, filename)
 
-        console.log(pathToFile)
-
         res.sendFile(pathToFile)
     } catch (error: any) {
         res.status(404).send(error.message)
