@@ -5,6 +5,8 @@ const { DAY } = TIME_CONSTANT
 export class RedisManager {
     private REDIS = new Map<string, string>()
 
+    private CacheDeleteTimeoutMap = new Map<string, NodeJS.Timeout>()
+
     set(key: string, value: any, ttlSeconds: number = DAY) {
         const seralize = typeof value == "string" ? value : JSON.stringify(value)
         
@@ -45,7 +47,9 @@ export class RedisManager {
     }
 
     private deleteCachedDataByTimeout (cacheKey: string, ttl: number) {
-        setTimeout(() => this.delete(cacheKey), (ttl * 1000))
+        clearTimeout(this.CacheDeleteTimeoutMap.get(cacheKey))
+
+        this.CacheDeleteTimeoutMap.set(cacheKey, setTimeout(() => this.delete(cacheKey), (ttl * 1000)))
     }
 }
 

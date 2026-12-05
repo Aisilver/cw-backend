@@ -18,8 +18,7 @@ export function JWTMiddleWareHandler (req: Request, res: Response, next: NextFun
         jwtConfig.verifyToken(String(token), "access")
 
         .then(payload => {
-            //@ts-ignore
-            res.jwt_payload = payload
+            jwtConfig.setPayloadIntoRequest(req, payload)
 
             next()
         })

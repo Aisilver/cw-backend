@@ -17,7 +17,7 @@ export async function AUTH_RF_login (req: Request, res: Response) {
         
         service = new AuthControllerService(),
 
-        {CACHED_ACCOUNTS} = _MainServerService,
+        {CACHED_ONLINE_ACCOUNTS} = _MainServerService,
         
         {error, value: loginCred} = Joi.object<SigninCredentials>({
             username: Joi.string().required(),
@@ -45,9 +45,9 @@ export async function AUTH_RF_login (req: Request, res: Response) {
         
         accessToken = service.setResponseRefeshTokenAndGetAccessToken(res, jwtPayload)
 
-        CACHED_ACCOUNTS.findAndPop(acct => new ObjectId(acct._id) == foundAccount._id)
+        CACHED_ONLINE_ACCOUNTS.findAndPop(acct => new ObjectId(acct._id) == foundAccount._id)
 
-        CACHED_ACCOUNTS.add(foundAccount)
+        CACHED_ONLINE_ACCOUNTS.add(foundAccount)
 
         res.json(ApiSuccessResponse<SigninResponseData>({account: foundAccount, auth_key: accessToken}))
 

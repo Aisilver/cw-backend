@@ -49,11 +49,11 @@ export async function AUTH_RF_initializeUser (req: Request, res: Response) {
 
         {accountId} = payload,
 
-        {CACHED_ACCOUNTS} = _MainServerService,
+        {CACHED_ONLINE_ACCOUNTS} = _MainServerService,
 
-        accountInCache = CACHED_ACCOUNTS.find(acct => new ObjectId(acct._id) == new ObjectId(accountId))
+        accountInCache = CACHED_ONLINE_ACCOUNTS.find(acct => new ObjectId(acct._id) == new ObjectId(accountId))
 
-        if(!CACHED_ACCOUNTS.exists() || !accountInCache) {
+        if(!CACHED_ONLINE_ACCOUNTS.exists() || !accountInCache) {
             account = await _CollectionsManager.collection("accounts").aggregate([
                 
                 {$match: mongoHelper.MatchBuilder<AccountEntity>({_id: new ObjectId(accountId)})},
@@ -64,7 +64,7 @@ export async function AUTH_RF_initializeUser (req: Request, res: Response) {
 
             if(!account) throw Error("account cannot be found")
 
-            CACHED_ACCOUNTS.add(account)
+            CACHED_ONLINE_ACCOUNTS.add(account)
         }
 
         const accessToken = service.setResponseRefeshTokenAndGetAccessToken(res, payload)

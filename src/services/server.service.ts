@@ -28,7 +28,7 @@ class MainServerService extends CacheManager {
         return `${this.HTTP_PREFIX}${SERVER_DOMAIN}`
     }
 
-    CACHED_ACCOUNTS = this.SingleKeyCollection<AccountEntity>("online-users", DAY * 7)
+    CACHED_ONLINE_ACCOUNTS = this.SingleKeyCollection<AccountEntity>("online-users", DAY * 7)
 }
 
 export const _MainServerService = new MainServerService()

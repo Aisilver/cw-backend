@@ -4,6 +4,8 @@ import { AUTH_createAccount } from "./route-functions/create-account.r-func.js";
 import { AUTH_RF_verifyUsername } from "./route-functions/verify-username.r-func.js";
 import { AUTH_RF_getNewAccessToken } from "./route-functions/get-new-access-token.r-func.js";
 import { AUTH_RF_initializeUser } from "./route-functions/init-user.r-func.js";
+import { AUTH_RF_logout } from "./route-functions/logout.r-func.js";
+import { JWTMiddleWareHandler } from "../../middlewares/jwt.middleware.js";
 
 class AuthenticationRouteController extends RouteController {
     protected routeBaseUri: string = "auth";
@@ -18,6 +20,8 @@ class AuthenticationRouteController extends RouteController {
         this.Router.route("/init-user").get(AUTH_RF_initializeUser)
 
         this.Router.route("/access-token").get(AUTH_RF_getNewAccessToken)
+
+        this.Router.route("/logout").get(JWTMiddleWareHandler, AUTH_RF_logout)
     }
 }
  
