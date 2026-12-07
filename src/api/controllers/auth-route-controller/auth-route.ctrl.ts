@@ -6,12 +6,15 @@ import { AUTH_RF_getNewAccessToken } from "./route-functions/get-new-access-toke
 import { AUTH_RF_initializeUser } from "./route-functions/init-user.r-func.js";
 import { AUTH_RF_logout } from "./route-functions/logout.r-func.js";
 import { JWTMiddleWareHandler } from "../../middlewares/jwt.middleware.js";
+import { AUTH_RF_verifyPhoneNumber } from "./route-functions/verify-phone-number.r-func.js";
 
 class AuthenticationRouteController extends RouteController {
     protected routeBaseUri: string = "auth";
 
     protected RegisterRoutes(): Promise<void> | void {
         this.Router.route("/verify-username/:username").get(AUTH_RF_verifyUsername)
+
+        this.Router.route("/verify-phoneNumber/:phoneNumber").get(AUTH_RF_verifyPhoneNumber)
 
         this.Router.route("/create-account").post(AUTH_createAccount)
 

@@ -8,6 +8,7 @@ export interface User extends EntityBase {
     firstName: string;
     lastName: string;
     middleName?: string;
+    phoneNumber: string;
     gender: UserGenderStatusTypes;
     maritalStatus: UserMaritalStatusTypes;
 }

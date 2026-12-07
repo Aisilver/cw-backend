@@ -7,4 +7,6 @@ export interface Product extends EntityBase {
     type: ProductTypes;
     price: number;
     description: string;
+    slots: number;
+    location: string;
 }

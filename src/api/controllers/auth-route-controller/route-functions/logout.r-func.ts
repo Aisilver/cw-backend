@@ -2,7 +2,6 @@ import type { Request, Response } from "express";
 import { ApiFailureResponse, ApiSuccessResponse } from "../../../functions/api-response.func.js";
 import { JWTConfigurator } from "../../../../classes/jwt-configurator/jwt-configurator.class.js";
 import { _MainServerService } from "../../../../services/server.service.js";
-import { ObjectId } from "mongodb";
 
 const jwtConfig = new JWTConfigurator()
 

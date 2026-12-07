@@ -4,10 +4,10 @@ import { Enrollment } from "./enrolment.entity";
 import { Parent } from "./parent.entity";
 
 export interface Student <TID = string> extends EntityBase<TID> {
-    myLessons?: Enrollment[]
+    enrollments?: Enrollment[]
 
     account?: Account;
-    accountId?: TID;
+    accountId: TID;
 
     parent?: Parent;
     parentId?: TID;

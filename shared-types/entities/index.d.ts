@@ -8,3 +8,6 @@ export * from "./user.entity";
 export * from "./account.entity";
 export * from "./media.entity";
 export * from "./enrolment.entity";
+export * from "./order-entity";
+export * from "./my-lesson.entity";
+export * from "./location.entity";

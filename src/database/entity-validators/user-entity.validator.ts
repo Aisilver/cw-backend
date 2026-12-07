@@ -8,6 +8,8 @@ class UserEntityValidator extends EntityValidator<User> {
         firstName: Joi.string().lowercase().required(),
         
         lastName: Joi.string().lowercase().required(),
+
+        phoneNumber: Joi.string().required(),
         
         middleName: Joi.string().lowercase().optional(),
         

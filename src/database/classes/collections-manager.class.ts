@@ -20,7 +20,13 @@ class CollectionsManager {
 
         lessons: true,
 
-        enrollments: true
+        enrollments: true,
+
+        locations: true,
+        
+        myLessosns: true,
+
+        orders: true
     }
 
     async InitializeCollections () {
