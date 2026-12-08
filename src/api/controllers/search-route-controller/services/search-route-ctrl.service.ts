@@ -13,7 +13,7 @@ export class SearchRouteService {
         ]
 
         if(String(searchText).trim() !== "" && Number.isFinite(Number(searchText))) {
-            conditions.push({price: Number(searchText)})
+            conditions.push({price: { $gte: Number(searchText) }})
 
             conditions.push({availabaleSpaces: { $gte: Number(searchText) }})
         }
