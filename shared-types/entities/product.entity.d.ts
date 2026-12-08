@@ -1,12 +1,17 @@
 import { EntityBase } from "./common";
+import { Media } from "./media.entity";
 
 export type ProductTypes = "lesson" | "activity"
 
-export interface Product extends EntityBase {
+export interface Product<TID = string> extends EntityBase<TID> {
     name: string;
     type: ProductTypes;
     price: number;
     description: string;
-    slots: number;
+    totalSpaces: number;
+    availabaleSpaces: number;
     location: string;
+
+    productImg?: Media;
+    productImgId?: TID;
 }
