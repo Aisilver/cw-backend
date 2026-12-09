@@ -7,6 +7,7 @@ import { _AppRouteController } from "./controllers/app-route-controller/app-rout
 import { _AuthenticationRouteController } from "./controllers/auth-route-controller/auth-route.ctrl.js";
 import { _MediaRouteController } from "./controllers/media-route-controller/media-route.ctrl.js";
 import { _SearchRouteController } from "./controllers/search-route-controller/search-route.ctrl.js";
+import { _LessonRouteController } from "./controllers/lesson-route-controller/lesson-route.ctrl.js";
 
 
 class ApiCarrierEngine extends CarrierEngine {
@@ -20,6 +21,8 @@ class ApiCarrierEngine extends CarrierEngine {
         this.injectEngine(_MediaRouteController)
 
         this.injectEngine(_SearchRouteController)
+
+        this.injectEngine(_LessonRouteController)
     }
 
     private implementPrimaryMiddlewares () {

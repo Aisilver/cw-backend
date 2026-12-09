@@ -1,6 +1,11 @@
 import fs from "fs"
 import { randomUUID } from "node:crypto"; 
 import path from "path";
+import { _MediaRouteControllerCachemanager } from "../../api/controllers/media-route-controller/services/media-route-cache-manager.service.js";
+import { _CollectionsManager } from "../../database/classes/collections-manager.class.js";
+import { ObjectId } from "mongodb";
+import type { Media } from "@shared/entities/media.entity.js";
+import type { MediaEntity } from "../../global-types/mongo-entity.types.js";
 
 export class FileHandler {
     private TempFolderName = "temp"
@@ -34,18 +39,29 @@ export class FileHandler {
         })
     }
 
-    moveToUpload = (filename: string) => new Promise<void>((res, rej) => {
+    moveToUploadAndStoreInDB = (fileRef: string) => new Promise<ObjectId>((res, rej) => {
+        const {TEMP_FILES_META} = _MediaRouteControllerCachemanager,
+            
+        fileMeta = TEMP_FILES_META.get(fileRef)
+    
+        if(!fileMeta) return
+    
+        const {name, ext} = fileMeta,
 
-        const oldFileName = path.join(this.TempFolderName, filename),
+        filename = `${name}.${ext}`,
+
+        tempFileName = path.join(this.TempFolderName, filename),
         
         newFileName = path.join(this.UploadFolderName, filename)
 
         if(!this.folderExists(this.UploadFolderName)) this.createFolder(this.UploadFolderName)
 
-        fs.rename(oldFileName, newFileName, err => {
-            if(err) rej(err)
+        fs.rename(tempFileName, newFileName, async err => {
+            if(err) return rej(err)
 
-            else res()
+            const {insertedId} = await _CollectionsManager.collection("medias").insertOne(fileMeta)
+
+            res(insertedId)
         })
     })
 
@@ -59,7 +75,15 @@ export class FileHandler {
 
             else rej(err)
         })
-    }) 
+    })
+
+    async deleteFileInServerAndDB (media: MediaEntity) {
+        const {deletedCount} = await _CollectionsManager.collection("medias").deleteOne({_id: new ObjectId(media._id)})
+
+        if(deletedCount < 1) return
+
+        await this.deleteFIle("upload", `${media.name}.${media.ext}`)
+    }
 
     cleanUpTempFolder () {
         fs.rmSync(this.TempFolderName, {force: true, recursive: true})

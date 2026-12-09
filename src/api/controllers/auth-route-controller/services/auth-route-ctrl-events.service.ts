@@ -13,9 +13,9 @@ class AuthRouteCTRLEventservice extends EventHandler {
         this.ListenFor(this.USER_ROLE_ASSIGNMENT_EVENT_KEY, AUTH_EVF_userRoleAssignment)
     }
 
-    triggerUserProfileImageSaveEvent = (param: ProfileImageEventManagerParam) => this.Trigger(this.USER_PROFILE_iMAGE_MANAGEMENT, param)
+    triggerUserProfileImageSaveEvent = (param: ProfileImageEventManagerParam) => this.Trigger(this.USER_PROFILE_iMAGE_MANAGEMENT, param, "absolute")
 
-    triggerUserRoleAssignmentEvent = (param: UserRoleAssignmentEventParam) => this.Trigger(this.USER_ROLE_ASSIGNMENT_EVENT_KEY, param)
+    triggerUserRoleAssignmentEvent = (param: UserRoleAssignmentEventParam) => this.Trigger(this.USER_ROLE_ASSIGNMENT_EVENT_KEY, param, "absolute")
 }
 
 export const _AuthRouteCTRLEventService = new AuthRouteCTRLEventservice("AuthControllerEventsHandler")
