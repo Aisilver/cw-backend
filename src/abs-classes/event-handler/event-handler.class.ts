@@ -13,6 +13,8 @@ export abstract class EventHandler {
 
     private declare logger: Logger
 
+    private keyMap = new Map<string, boolean>()
+
     private WorkingEventsMap: Map<string, boolean> = new Map()
 
     private EventsInQueueMap: Map<string, EventPaylod[]> = new Map()
@@ -40,6 +42,11 @@ export abstract class EventHandler {
     }
 
     protected ListenFor(key: string, action: (args: any) => Promise<void> | void){
+
+        if(this.keyMap.has(key)) 
+            throw Error(`listener for "${key}" already exists`)
+        else 
+            this.keyMap.set(key, true)
 
         this.event.on(key, async payload => {
             const {type, args} = payload as EventPaylod
@@ -77,6 +84,6 @@ export abstract class EventHandler {
     }
 
     private handleEventErrors (key: string, error: any) {
-        this.logger.log(`Exited with an error: ${error.message ?? 'unknown error'} when executing (${key})`, "error")
+        this.logger.log(`Exited with an error: ${error?.message ?? 'unknown error'} when executing (${key})`, "error")
     }
 }

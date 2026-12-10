@@ -16,6 +16,6 @@ export function AUTH_RF_logout(rep: Request, res: Response) {
         res.json(ApiSuccessResponse())
 
     } catch (error: any) {
-        res.json(ApiFailureResponse(error.message))
+        res.json(ApiFailureResponse(error))
     }
 }

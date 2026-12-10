@@ -38,6 +38,6 @@ export async function MEDIA_RF_tempFileUpload (req: Request, res: Response) {
         res.json(ApiSuccessResponse<TempFileUploadResponseData>({fileRef}))
 
     } catch (error: any) {
-        res.json(ApiFailureResponse(error.message))
+        res.json(ApiFailureResponse(error))
     }
 }

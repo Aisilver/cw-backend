@@ -27,6 +27,6 @@ export async function LESSON_RF_createLesson (req: Request, res: Response) {
         res.json(ApiSuccessResponse())
 
     } catch (error: any) {
-        res.json(ApiFailureResponse(error.message))
+        res.json(ApiFailureResponse(error))
     }
 }

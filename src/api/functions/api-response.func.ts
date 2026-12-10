@@ -7,10 +7,10 @@ export function ApiSuccessResponse<Data = unknown> (data?: Data): ApiResponse {
     }
 }
 
-export function ApiFailureResponse (message: string, code?: RESPONSE_CODE_TYPES): ApiResponse {
+export function ApiFailureResponse (error: any, code?: RESPONSE_CODE_TYPES): ApiResponse {
     //@ts-ignore
     return {
-        message,
+        message: error?.message ?? "unknown error",
         state: "failed",
         code
     }

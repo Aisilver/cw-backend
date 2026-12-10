@@ -8,7 +8,7 @@ export type LessosnImageEventManagerParam = {
     fileRef: string
 }
 
-export async function LESSON_EVF_lessonImageHandler (param: LessosnImageEventManagerParam) {
+export async function LESSON_EVF_lessonImageSaveHandler (param: LessosnImageEventManagerParam) {
     const fileHandler = new FileHandler(),
     
     {lessonId, fileRef} = param

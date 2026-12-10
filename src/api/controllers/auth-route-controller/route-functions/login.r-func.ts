@@ -52,6 +52,6 @@ export async function AUTH_RF_login (req: Request, res: Response) {
         res.json(ApiSuccessResponse<SigninResponseData>({account: foundAccount, auth_key: accessToken}))
 
     } catch (error: any) {
-        res.json(ApiFailureResponse(error.message))
+        res.json(ApiFailureResponse(error))
     }    
 }

@@ -6,11 +6,11 @@ import Joi from "joi";
 
 class LessonEntityValidator extends EntityValidator<Product> {
     protected schemaValidationObj: ObjectSchema<Product<string> & EntityBase> = Joi.object({
-        name: Joi.string().required(),
+        name: Joi.string().lowercase().required(),
         
         description: Joi.string().max(300).required(),
         
-        location: Joi.string().replace(/ /g, "_").required(),
+        location: Joi.string().lowercase().replace(/ /g, "_").required(),
         
         type: Joi.string().allow("lesson", "activity").required(),
         
@@ -19,6 +19,8 @@ class LessonEntityValidator extends EntityValidator<Product> {
         totalSpaces: Joi.number().not(0).required(),
         
         price: Joi.number().not(0).required(), 
+
+        productImgId: Joi.string().optional()
     });
 }
 

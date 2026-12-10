@@ -27,6 +27,6 @@ export async function SEARCH_RF_searchProducts(req: Request, res: Response) {
 
         res.json(ApiSuccessResponse<BigSearchOutput<any>[]>([lessonSearchCategory, activitesSearchCategory]))
     } catch (error: any) {
-        res.json(ApiFailureResponse(error.message))
+        res.json(ApiFailureResponse(error))
     }
 }

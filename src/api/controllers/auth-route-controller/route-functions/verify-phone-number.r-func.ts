@@ -22,6 +22,6 @@ export async function AUTH_RF_verifyPhoneNumber (req: Request, res: Response) {
         res.json(ApiSuccessResponse<ItExists>({exists: foundUser != null}))
         
     } catch (error: any) {
-        res.json(ApiFailureResponse(error.message))
+        res.json(ApiFailureResponse(error))
     }
 }

@@ -18,6 +18,6 @@ export async function AUTH_RF_getNewAccessToken (req: Request, res: Response) {
         res.json(ApiSuccessResponse(jwtConfig.generateAccessToken(payload)))
 
     } catch (error: any) {
-        res.json(ApiFailureResponse(error.message))
+        res.json(ApiFailureResponse(error))
     }
 }

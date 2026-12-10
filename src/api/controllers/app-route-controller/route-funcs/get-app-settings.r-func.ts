@@ -6,6 +6,6 @@ export function APP_RF_getAppSettings (req: Request, res: Response) {
     try {
         res.json(ApiSuccessResponse(APP_GENERAL_SETTINGS))
     } catch (error: any) {
-        res.json(ApiFailureResponse(error.message))
+        res.json(ApiFailureResponse(error))
     }
 }

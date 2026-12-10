@@ -2,7 +2,7 @@ import type { CollectionTypeDefinition } from "@shared/entities/common/collectio
 import type { EntityBase } from "@shared/entities/common/entity-base.js";
 
 export class MongoHelper {
-    LookUpBuilder<
+    LookUpBuilder = <
         LookerCollection, 
 
         TargetCollection>
@@ -17,7 +17,7 @@ export class MongoHelper {
 
             as: keyof LookerCollection;
 
-        }) {return aggr}
+        }) =>  aggr
 
     UnwindBuilder<Collection>(path: keyof Collection) {
         return {
@@ -26,7 +26,7 @@ export class MongoHelper {
         }
     }
 
-    MatchBuilder<Collection> (query: Partial<Collection>) {
-        return query
-    }
+    MatchBuilder = <Collection> (query: Partial<Record<keyof Collection, any>>) => query
+
+    ProjectionBuilder = <Collection> (query: Partial<Record<keyof Collection, number>>) => query
 }

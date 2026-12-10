@@ -27,7 +27,7 @@ export class FileHandler {
         return new Promise <string> ((res, rej) => {
             const {originalname, buffer} = file,
 
-            ext = originalname.split(".")[1],
+            ext = originalname.split(".").at(-1),
 
             newFileName = `${randomUUID()}.${ext}`
 
