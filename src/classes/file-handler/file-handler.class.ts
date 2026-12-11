@@ -4,7 +4,6 @@ import path from "path";
 import { _MediaRouteControllerCachemanager } from "../../api/controllers/media-route-controller/services/media-route-cache-manager.service.js";
 import { _CollectionsManager } from "../../database/classes/collections-manager.class.js";
 import { ObjectId } from "mongodb";
-import type { Media } from "@shared/entities/media.entity.js";
 import type { MediaEntity } from "../../global-types/mongo-entity.types.js";
 
 export class FileHandler {

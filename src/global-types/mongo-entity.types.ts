@@ -1,7 +1,9 @@
 import type { Account } from "@shared/entities/account.entity.js";
 import type { EntityBase } from "@shared/entities/common/entity-base.js";
+import type { Enrollment } from "@shared/entities/enrolment.entity.js";
 import type { Media } from "@shared/entities/media.entity.js";
 import type { Product } from "@shared/entities/product.entity.js";
+import type { TeacherLesson } from "@shared/entities/teacher-lesson.entity.js";
 import type { User } from "@shared/entities/user.entity.js";
 import type { ObjectId } from "mongodb";
 
@@ -16,3 +18,7 @@ export type AccountEntity = Account<ObjectId> & Entity
 export type MediaEntity = Media & Entity
 
 export type ProductEntity = Product<ObjectId> & Entity
+
+export type EnrollmentEntity = Enrollment<ObjectId> & Entity
+
+export type TeacherLessonEntity = TeacherLesson<ObjectId> & Entity

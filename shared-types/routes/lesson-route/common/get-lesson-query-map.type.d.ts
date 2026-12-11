@@ -1,5 +1,5 @@
 export type GetLessonQueryMap = {
     keyword?: string;
-    include_myLessons?: boolean;
+    include_teacherLessons?: boolean;
     include_enrollments?: boolean;
 }

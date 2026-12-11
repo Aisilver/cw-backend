@@ -1,6 +1,6 @@
 import { EntityBase } from "./common";
 
-export interface MyLesson <TID = string> extends EntityBase <TID> {
+export interface TeacherLesson <TID = string> extends EntityBase <TID> {
     teacherId: TID;
 
     productId: TID;

@@ -3,35 +3,31 @@ import { ApiFailureResponse, ApiSuccessResponse } from "../../../functions/api-r
 import type { GetLessonQueryMap } from "@shared/routes/lesson-route/common/get-lesson-query-map.type.js";
 import { _CollectionsManager } from "../../../../database/classes/collections-manager.class.js";
 import { MongoHelper } from "../../../../classes/mongo-helper/mongo-helper.class.js";
-import type { MediaEntity, ProductEntity } from "../../../../global-types/mongo-entity.types.js";
+import type { ProductEntity } from "../../../../global-types/mongo-entity.types.js";
+import type { Document } from "mongodb";
+import { _LessonsRouteControllerService } from "../services/lessons-route-ctrl.service.js";
 
 export async function LESSON_RF_getlessons (req: Request, res: Response) {
     try {
         const mongoHelper = new MongoHelper(), 
         
-        {
-            keyword
-        } = (req.query as Partial<GetLessonQueryMap>)
-
-        const lessons = await _CollectionsManager.collection("lessons").aggregate([
+        { keyword } = req.query as GetLessonQueryMap
+        
+        let pipeline: Document[] = [
             {
-                $match: mongoHelper.MatchBuilder<ProductEntity>( keyword?.trim() ? 
+                $match: keyword?.trim() ? 
                     
-                    {name: {$regex: keyword.trim(), $options: "i"}} :
+                    mongoHelper.MatchBuilder<ProductEntity>({name: {$regex: keyword.trim(), $options: "i"}}) : 
                     
                     {}
-                )
-            }, {
-                $lookup: mongoHelper.LookUpBuilder<ProductEntity, MediaEntity>({
-                    from: "medias",
-                    localField: "productImgId",
-                    foreignField: "_id",
-                    as: "productImg"
-                })
-            }, {
-                $unwind: mongoHelper.UnwindBuilder<ProductEntity>("productImg")
             }
-        ]).toArray()
+        ]
+
+        pipeline = [...pipeline, ..._LessonsRouteControllerService.lessonLookupOperationsPipeline(req.query)]
+
+        const lessons = await _CollectionsManager.collection("lessons")
+            .aggregate(pipeline)
+            .toArray()
 
         res.json(ApiSuccessResponse(lessons))
     } catch (error: any) {

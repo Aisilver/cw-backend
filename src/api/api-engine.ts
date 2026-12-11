@@ -8,6 +8,8 @@ import { _AuthenticationRouteController } from "./controllers/auth-route-control
 import { _MediaRouteController } from "./controllers/media-route-controller/media-route.ctrl.js";
 import { _SearchRouteController } from "./controllers/search-route-controller/search-route.ctrl.js";
 import { _LessonRouteController } from "./controllers/lesson-route-controller/lesson-route.ctrl.js";
+import { _AccountRouteController } from "./controllers/account-route-controller/account-route.ctrl.js";
+import { _EnrollmentRouteController } from "./controllers/enrollment-route-controller/enrollment-route-ctrl.js";
 
 
 class ApiCarrierEngine extends CarrierEngine {
@@ -23,6 +25,10 @@ class ApiCarrierEngine extends CarrierEngine {
         this.injectEngine(_SearchRouteController)
 
         this.injectEngine(_LessonRouteController)
+
+        this.injectEngine(_AccountRouteController)
+
+        this.injectEngine(_EnrollmentRouteController)
     }
 
     private implementPrimaryMiddlewares () {

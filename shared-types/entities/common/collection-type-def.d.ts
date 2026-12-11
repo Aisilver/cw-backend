@@ -1,6 +1,6 @@
 import { Account, Admin, Enrollment, Media, Parent, Product, Student, Teacher, User } from "..";
 import { AppLocation } from "../location.entity";
-import { MyLesson } from "../my-lesson.entity";
+import { MyLesson } from "../teacher-lesson.entity";
 import { Order } from "../order-entity";
 
 export type CollectionTypeDefinition = {

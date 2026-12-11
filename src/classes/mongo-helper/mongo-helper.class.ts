@@ -19,10 +19,10 @@ export class MongoHelper {
 
         }) =>  aggr
 
-    UnwindBuilder<Collection>(path: keyof Collection) {
+    UnwindBuilder<Collection>(path: keyof Collection, preserveNullAndEmptyArrays = true) {
         return {
             path: "$" + String(path), 
-            preserveNullAndEmptyArrays: true
+            preserveNullAndEmptyArrays
         }
     }
 

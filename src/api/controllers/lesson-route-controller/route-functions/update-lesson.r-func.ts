@@ -6,8 +6,6 @@ import { _LESSON_ENTITY_VALIDATOR } from "../../../../database/entity-validators
 import type { LessonCreationRequestPayload } from "@shared/routes/lesson-route/lesson-creation-request-payload.type.js";
 import { _CollectionsManager } from "../../../../database/classes/collections-manager.class.js";
 import { ObjectId } from "mongodb";
-import type { Product } from "@shared/entities/product.entity.js";
-import { FileHandler } from "../../../../classes/file-handler/file-handler.class.js";
 import { _LessonRouteCTRLEventservice } from "../services/lesson-route-ctrl-events.service.js";
 import { MongoHelper } from "../../../../classes/mongo-helper/mongo-helper.class.js";
 import type { ProductEntity } from "../../../../global-types/mongo-entity.types.js";
