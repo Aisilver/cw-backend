@@ -1,5 +1,5 @@
 import { Admin } from "./admin.entity";
-import { EntityBase } from "./common";
+import { EntityBase } from "./common/entity-base";
 import { Media } from "./media.entity";
 import { Parent } from "./parent.entity";
 import { Student } from "./student.entity";

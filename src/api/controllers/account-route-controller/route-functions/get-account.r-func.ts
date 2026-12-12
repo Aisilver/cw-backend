@@ -13,19 +13,38 @@ export async function ACCT_RF_getAccount (req: Request, res: Response) {
 
         const mongoHelper = new MongoHelper(),
 
-        {byStudentId, checkCache} = req.query as GetAccountQueryMap,
+        accountId = req.params['accountId'],
+
+        {byStudentId, noCache, byTeacherId} = req.query as GetAccountQueryMap,
 
         { CACHED_ONLINE_ACCOUNTS } = _MainServerService
 
 
-        if(checkCache)
-            acct = CACHED_ONLINE_ACCOUNTS.find(acct_in_cache => acct_in_cache.studentId == byStudentId)
+        if(!noCache)
+            acct = CACHED_ONLINE_ACCOUNTS.find(acct_in_cache => {
+                if(accountId) {
+                    return String(acct_in_cache._id) == String(accountId)
+                } else {
+
+                    if(byStudentId)
+                        return String(acct_in_cache.studentId) == byStudentId
+
+                    if(byTeacherId)
+                        return String(acct_in_cache._id) == byTeacherId
+                }
+
+                return false
+            })
 
         if(!acct)
             acct = await _CollectionsManager.collection("accounts").aggregate([
                 {
                     $match: mongoHelper.MatchBuilder<AccountEntity>({
-                        studentId: new ObjectId(byStudentId)
+                        ...(accountId && {_id: new ObjectId(String(accountId))}),
+
+                        ...((!accountId && byStudentId) && {studentId: new ObjectId(byStudentId)}),
+
+                        ...((!accountId && byTeacherId) && {teacherId: new ObjectId(byTeacherId)})
                     })
                 },
 

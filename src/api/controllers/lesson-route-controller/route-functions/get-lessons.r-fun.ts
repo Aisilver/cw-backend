@@ -23,7 +23,7 @@ export async function LESSON_RF_getlessons (req: Request, res: Response) {
             }
         ]
 
-        pipeline = [...pipeline, ..._LessonsRouteControllerService.lessonLookupOperationsPipeline(req.query)]
+        pipeline = [...pipeline, ..._LessonsRouteControllerService.lessonLookupOperationsPipeline(req.query), {$sort: {createdAt: -1}}]
 
         const lessons = await _CollectionsManager.collection("lessons")
             .aggregate(pipeline)

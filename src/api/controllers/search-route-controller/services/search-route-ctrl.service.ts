@@ -7,12 +7,15 @@ export class SearchRouteService {
     private mongoHelper = new MongoHelper()
 
     findProducts (searchText: string | number) {
-        const conditions: Partial<Record<keyof Product, any>>[] = [
-            {name: {$regex: searchText, $options: "i"}},
-            {location: {$regex: searchText, $options: "i"}}
-        ]
+        let conditions: Partial<Record<keyof Product, any>>[] = []
 
-        if(String(searchText).trim() !== "" && Number.isFinite(Number(searchText))) {
+        const isString = isNaN(parseInt(String(searchText).trim()))
+
+        if(isString) {
+            conditions.push({name: {$regex: searchText, $options: "i"}})
+
+            conditions.push({location: {$regex: searchText, $options: "i"}})
+        } else {
             conditions.push({price: { $gte: Number(searchText) }})
 
             conditions.push({availabaleSpaces: { $gte: Number(searchText) }})

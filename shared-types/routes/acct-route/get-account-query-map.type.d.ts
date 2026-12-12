@@ -1,4 +1,10 @@
 export type GetAccountQueryMap = {
     byStudentId?: string;
-    checkCache?: boolean;
+    byTeacherId?: string;
+    byParentId?: string;
+    noCache?: boolean;
+}
+
+export type GetAccountsQueryMap = {
+    keyword?: string
 }

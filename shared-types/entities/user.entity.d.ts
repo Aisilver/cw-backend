@@ -1,3 +1,4 @@
+import { Account } from "./account.entity";
 import { EntityBase } from "./common/entity-base";
 
 export type UserMaritalStatusTypes = "married" | "single"
@@ -11,4 +12,5 @@ export interface User extends EntityBase {
     phoneNumber: string;
     gender: UserGenderStatusTypes;
     maritalStatus: UserMaritalStatusTypes;
+    account?: Account
 }
