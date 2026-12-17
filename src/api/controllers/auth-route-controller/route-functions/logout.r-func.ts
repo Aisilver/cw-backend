@@ -5,7 +5,7 @@ import { _MainServerService } from "../../../../services/server.service.js";
 
 const jwtConfig = new JWTConfigurator()
 
-export function AUTH_RF_logout(rep: Request, res: Response) {
+export async function AUTH_RF_logout(rep: Request, res: Response) {
     try {
         const {accountId} = jwtConfig.getRequestJwtPayloadExtractor(rep),
 

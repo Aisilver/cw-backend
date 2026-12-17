@@ -42,7 +42,7 @@ class LessonsRouteControllerService {
             const teacherLessonsOperation: Document[] = [
                 {
                     $lookup: this.mongoHelper.LookUpBuilder<ProductEntity, TeacherLessonEntity>({
-                        from: "myLessosns",
+                        from: "teacherLessons",
                         localField: "_id",
                         foreignField: "productId",
                         as: "teacherLessons"

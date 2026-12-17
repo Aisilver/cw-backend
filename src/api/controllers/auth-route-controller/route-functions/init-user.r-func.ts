@@ -58,7 +58,10 @@ export async function AUTH_RF_initializeUser (req: Request, res: Response) {
                 
                 {$match: mongoHelper.MatchBuilder<AccountEntity>({_id: new ObjectId(accountId)})},
 
-                ...service.AccountSignInDocumentPipeline()
+                ...service.AccountSignInDocumentPipeline({
+                    inc_myEnrolments: true,
+                    inc_myLessons: true
+                })
 
             ]).next() as AccountEntity
 

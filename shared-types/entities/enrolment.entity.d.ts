@@ -1,11 +1,15 @@
-import { EntityBase } from "./common";
-import { Product } from "./product.entity";
+import { ProductRelationship } from "./common";
+import { Order } from "./order-entity";
 import { Student } from "./student.entity";
 
-export interface Enrollment <TID = string> extends EntityBase<TID> {
+export type EnrolmentStatusTypes = "pending" | "confirmed" | "rejected" 
+
+export interface Enrollment <TID = string> extends ProductRelationship <TID> {
     studentId: TID;
     student?: Student;
 
-    productId: TID;
-    product?: Product;
+    orderId?: TID;
+    order?: Order
+
+    status: EnrolmentStatusTypes
 }

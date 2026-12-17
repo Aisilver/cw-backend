@@ -5,7 +5,7 @@ import type { GetAccountsQueryMap } from "@shared/routes/acct-route/get-account-
 import { _CollectionsManager } from "../../../../database/classes/collections-manager.class.js";
 import type { AccountEntity, MediaEntity, UserEntity } from "../../../../global-types/mongo-entity.types.js";
 
-export async function ACCT_RF_getAccounts (req: Request, res: Response) {
+export async function ACCT_RF_getUsers (req: Request, res: Response) {
     try {
         
         const mongoHelper = new MongoHelper(),
@@ -20,6 +20,10 @@ export async function ACCT_RF_getAccounts (req: Request, res: Response) {
                         mongoHelper.MatchBuilder<UserEntity>({lastName: {$regex: keyword.trim(), $options: "i"}})
                     ]
                 }: {}
+            },
+
+            {
+                $project: {password: 0}
             },
 
             {
@@ -57,9 +61,9 @@ export async function ACCT_RF_getAccounts (req: Request, res: Response) {
             {$sort: {createdAt: -1}}
         ]
 
-        const accounts = await _CollectionsManager.collection("users").aggregate(operation).toArray()
+        const users = await _CollectionsManager.collection("users").aggregate(operation).toArray()
 
-        res.json(ApiSuccessResponse(accounts))
+        res.json(ApiSuccessResponse(users))
 
     } catch (error: any) {
        res.json(ApiFailureResponse(error)) 

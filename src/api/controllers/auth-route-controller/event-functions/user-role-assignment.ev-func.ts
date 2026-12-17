@@ -13,11 +13,11 @@ export async function AUTH_EVF_userRoleAssignment (param: UserRoleAssignmentEven
     let insertResult!: InsertOneResult
 
     switch(role as Roles) {
-        case "parent": insertResult = await _CollectionsManager.collection("parents").insertOne({accountId: accountId})
+        case "parent": insertResult = await _CollectionsManager.collection("parents").insertOne({accountId: accountId, createdAt: new Date()})
             break
-        case "student": insertResult = await _CollectionsManager.collection("students").insertOne({accountId: accountId})
+        case "student": insertResult = await _CollectionsManager.collection("students").insertOne({accountId: accountId, createdAt: new Date()})
             break
-        case "teacher": insertResult = await _CollectionsManager.collection("teachers").insertOne({accountId: accountId})
+        case "teacher": insertResult = await _CollectionsManager.collection("teachers").insertOne({accountId: accountId, createdAt: new Date()})
             break
     }
 
@@ -27,11 +27,11 @@ export async function AUTH_EVF_userRoleAssignment (param: UserRoleAssignmentEven
         {_id: new ObjectId(accountId)},
 
         {$set: {
-            studentId: role == "student" ? insertedRoleId : undefined,
+            ...(role == "student" &&  {studentId: insertedRoleId}),
 
-            parentId: role == "parent" ? insertedRoleId : undefined,
+            ...(role == "parent" &&  {parentId: insertedRoleId}),
             
-            teacherId: role == "teacher" ? insertedRoleId : undefined
+            ...(role == "teacher" &&  {teacherId: insertedRoleId}),
         }}
     )
 

@@ -24,7 +24,7 @@ class CollectionsManager {
 
         locations: true,
         
-        myLessosns: true,
+        teacherLessons: true,
 
         orders: true
     }

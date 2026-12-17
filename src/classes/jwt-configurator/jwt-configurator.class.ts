@@ -15,11 +15,12 @@ export class JWTConfigurator {
     }
 
     getRequestJwtPayloadExtractor (req: Request) {
-            //@ts-ignore
-        if(!req.jwt_payload) throw Error("Authurization payload cannot be found") 
-        
         //@ts-ignore
-        return req.jwt_payload as ApiJWTPayload
+        const payload = req.jwt_payload
+
+        if(!payload) throw Error("Authurization payload cannot be found") 
+        
+        return payload as ApiJWTPayload
     }
 
     verifyToken (token: string, type: "refresh" | "access" = "access") {

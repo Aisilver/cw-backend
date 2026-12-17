@@ -8,6 +8,7 @@ import type { Roles } from "@shared/common/roles-type.js";
 import { _CollectionsManager } from "../../../../database/classes/collections-manager.class.js";
 import { _AuthRouteCTRLEventService } from "../services/auth-route-ctrl-events.service.js";
 import type { AccountEntity } from "../../../../global-types/mongo-entity.types.js";
+import { ANALYTICS_TRIGGER_SUBSCRITION } from "../../../../subscritions/analytics-trigger.sub.js";
 
 export async function AUTH_createAccount(req: Request, res: Response) {
     try {
@@ -36,9 +37,11 @@ export async function AUTH_createAccount(req: Request, res: Response) {
         if(profileImageRef)
             _AuthRouteCTRLEventService.triggerUserProfileImageSaveEvent({accountId, fileRef: profileImageRef})
         
+        ANALYTICS_TRIGGER_SUBSCRITION.next()
+
         res.json(ApiSuccessResponse())
 
-    } catch (err: any) {
-        res.json(ApiFailureResponse(err.message))
+    } catch (error: any) {
+        res.json(ApiFailureResponse(error))
     }
 }

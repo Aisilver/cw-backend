@@ -28,5 +28,7 @@ export class MongoHelper {
 
     MatchBuilder = <Collection> (query: Partial<Record<keyof Collection, any>>) => query
 
+    UpdateBuilder = <Collection> (query: Partial<Collection>) => query
+
     ProjectionBuilder = <Collection> (query: Partial<Record<keyof Collection, number>>) => query
 }

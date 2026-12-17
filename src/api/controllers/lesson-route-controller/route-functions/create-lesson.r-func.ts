@@ -5,6 +5,7 @@ import { _LESSON_ENTITY_VALIDATOR } from "../../../../database/entity-validators
 import Joi from "joi";
 import { _CollectionsManager } from "../../../../database/classes/collections-manager.class.js";
 import { _LessonRouteCTRLEventservice } from "../services/lesson-route-ctrl-events.service.js";
+import { ANALYTICS_TRIGGER_SUBSCRITION } from "../../../../subscritions/analytics-trigger.sub.js";
 
 export async function LESSON_RF_createLesson (req: Request, res: Response) {
     try {
@@ -23,6 +24,8 @@ export async function LESSON_RF_createLesson (req: Request, res: Response) {
 
         if(imageRef)
             _LessonRouteCTRLEventservice.triggerLessonImageSaveEvent({fileRef: imageRef, lessonId})
+
+        ANALYTICS_TRIGGER_SUBSCRITION.next()
 
         res.json(ApiSuccessResponse())
 

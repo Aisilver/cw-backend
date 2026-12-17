@@ -32,7 +32,10 @@ export async function AUTH_RF_login (req: Request, res: Response) {
             
             {$match: mongoHelper.MatchBuilder<AccountEntity>({userName: username})},
 
-            ...service.AccountSignInDocumentPipeline()
+            ...service.AccountSignInDocumentPipeline({
+                    inc_myEnrolments: true,
+                    inc_myLessons: true
+                })
 
             ]).next() as (AccountEntity | null)
 

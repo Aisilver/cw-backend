@@ -1,7 +1,7 @@
-import { EntityBase } from "./common";
+import { ProductRelationship } from "./common";
+import { Teacher } from "./teacher.entity";
 
-export interface TeacherLesson <TID = string> extends EntityBase <TID> {
+export interface TeacherLesson<TID = string> extends ProductRelationship <TID> {
     teacherId: TID;
-
-    productId: TID;
+    teacher?: Teacher
 }

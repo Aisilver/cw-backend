@@ -10,6 +10,10 @@ import { _SearchRouteController } from "./controllers/search-route-controller/se
 import { _LessonRouteController } from "./controllers/lesson-route-controller/lesson-route.ctrl.js";
 import { _AccountRouteController } from "./controllers/account-route-controller/account-route.ctrl.js";
 import { _EnrollmentRouteController } from "./controllers/enrollment-route-controller/enrollment-route-ctrl.js";
+import { _AnalyticsRouteController } from "./controllers/analytics-route-controller/analytics-route.ctrl.js";
+import { _OrdersRouteCOntroller } from "./controllers/orders-route-controller/orders-route.ctrl.js";
+import { _AdminRouteController } from "./controllers/admin-route-controller/admin-route.ctrl.js";
+import { _ParentRouteController } from "./controllers/parent-route-controller/parent-route.ctrl.js";
 
 
 class ApiCarrierEngine extends CarrierEngine {
@@ -29,6 +33,14 @@ class ApiCarrierEngine extends CarrierEngine {
         this.injectEngine(_AccountRouteController)
 
         this.injectEngine(_EnrollmentRouteController)
+
+        this.injectEngine(_OrdersRouteCOntroller)
+
+        this.injectEngine(_AnalyticsRouteController)
+
+        this.injectEngine(_AdminRouteController)
+
+        this.injectEngine(_ParentRouteController)
     }
 
     private implementPrimaryMiddlewares () {

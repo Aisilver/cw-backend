@@ -11,10 +11,12 @@ import { MongoHelper } from "../../../../classes/mongo-helper/mongo-helper.class
 import type { Account } from "@shared/entities/account.entity.js";
 import type { Media } from "@shared/entities/media.entity.js";
 import type { User } from "@shared/entities/user.entity.js";
-import type { Enrollment } from "@shared/entities/enrolment.entity.js";
 import type { Student } from "@shared/entities/student.entity.js";
 import type { Parent } from "@shared/entities/parent.entity.js";
 import type { Teacher } from "@shared/entities/teacher.entity.js";
+import type { AccountEntity, EnrollmentEntity, TeacherLessonEntity } from "../../../../global-types/mongo-entity.types.js";
+import type { Order } from "@shared/entities/order-entity.js";
+import type { GetAccountQueryMap } from "@shared/routes/acct-route/get-account-query-map.type.js";
 
 config()
 
@@ -56,8 +58,14 @@ export class AuthControllerService {
         return newAccessToken
     }
 
-    AccountSignInDocumentPipeline (): Document[] {
-        return [
+   AccountSignInDocumentPipeline(options: GetAccountQueryMap = {}): Document[] {
+
+        const include = (key: keyof GetAccountQueryMap) =>
+            !options.full == false || !options[key] == false;
+
+        const stages: Document[] = [
+
+            // User (always)
             {
                 $lookup: this.mongoHelper.LookUpBuilder<Account, User>({
                     from: "users",
@@ -66,9 +74,9 @@ export class AuthControllerService {
                     as: "user"
                 })
             },
-
             {$unwind: this.mongoHelper.UnwindBuilder<Account>("user")},
 
+            // Profile image (always)
             {
                 $lookup: this.mongoHelper.LookUpBuilder<Account, Media>({
                     from: "medias",
@@ -77,52 +85,125 @@ export class AuthControllerService {
                     as: "profileImg"
                 })
             },
+            {$unwind: this.mongoHelper.UnwindBuilder<Account>("profileImg")}
+        ];
 
-            {$unwind: this.mongoHelper.UnwindBuilder<Account>("profileImg")},
+        // Student (also required by myParent)
+        if (include("inc_student") || include("inc_myParent")) {
+            stages.push(
+                {
+                    $lookup: this.mongoHelper.LookUpBuilder<Account, Student>({
+                        from: "students",
+                        localField: "studentId",
+                        foreignField: "_id",
+                        as: "student"
+                    })
+                },
+                {$unwind: this.mongoHelper.UnwindBuilder<Account>("student")}
+            );
+        }
 
-            {
-                $lookup: this.mongoHelper.LookUpBuilder<Account, Student>({
+        if (include("inc_parent")) {
+            stages.push(
+                {
+                    $lookup: this.mongoHelper.LookUpBuilder<Account, Parent>({
+                        from: "parents",
+                        localField: "parentId",
+                        foreignField: "_id",
+                        as: "parent"
+                    })
+                },
+                {$unwind: this.mongoHelper.UnwindBuilder<Account>("parent")}
+            );
+        }
+
+        if (include("inc_teacher")) {
+            stages.push(
+                {
+                    $lookup: this.mongoHelper.LookUpBuilder<Account, Teacher>({
+                        from: "teachers",
+                        localField: "teacherId",
+                        foreignField: "_id",
+                        as: "teacher"
+                    })
+                },
+                {$unwind: this.mongoHelper.UnwindBuilder<Account>("teacher")}
+            );
+        }
+
+        if (include("inc_admin")) {
+            stages.push(
+                {
+                    $lookup: this.mongoHelper.LookUpBuilder<Account, Admin>({
+                        from: "admins",
+                        localField: "adminId",
+                        foreignField: "_id",
+                        as: "admin"
+                    })
+                },
+                {$unwind: this.mongoHelper.UnwindBuilder<Account>("admin")}
+            );
+        }
+
+        if (include("inc_myKids")) {
+            stages.push({
+                $lookup: this.mongoHelper.LookUpBuilder<AccountEntity, Student>({
                     from: "students",
-                    localField: "studentId",
-                    foreignField: "_id",
-                    as: "student"
-                })
-            },
-
-            {$unwind: this.mongoHelper.UnwindBuilder<Account>("student")},
-
-            {
-                $lookup: this.mongoHelper.LookUpBuilder<Account, Parent>({
-                    from: "parents",
                     localField: "parentId",
-                    foreignField: "_id",
-                    as: "parent"
+                    foreignField: "parentId",
+                    as: "myKids"
                 })
-            },
+            });
+        }
 
-            {$unwind: this.mongoHelper.UnwindBuilder<Account>("parent")},
+        if (include("inc_myEnrolments")) {
+            stages.push({
+                $lookup: this.mongoHelper.LookUpBuilder<AccountEntity, EnrollmentEntity>({
+                    from: "enrollments",
+                    localField: "studentId",
+                    foreignField: "studentId",
+                    as: "myEnrolments"
+                })
+            });
+        }
 
-            {
-                $lookup: this.mongoHelper.LookUpBuilder<Account, Teacher>({
-                    from: "teachers",
+        if (include("inc_myLessons")) {
+            stages.push({
+                $lookup: this.mongoHelper.LookUpBuilder<AccountEntity, TeacherLessonEntity>({
+                    from: "teacherLessons",
                     localField: "teacherId",
-                    foreignField: "_id",
-                    as: "teacher"
+                    foreignField: "teacherId",
+                    as: "myLessons"
                 })
-            },
+            });
+        }
 
-            {$unwind: this.mongoHelper.UnwindBuilder<Account>("teacher")},
-
-            {
-                $lookup: this.mongoHelper.LookUpBuilder<Account, Admin>({
-                    from: "admins",
-                    localField: "adminId",
-                    foreignField: "_id",
-                    as: "admin"
+        if (include("inc_myOrders")) {
+            stages.push({
+                $lookup: this.mongoHelper.LookUpBuilder<AccountEntity, Order>({
+                    from: "orders",
+                    localField: "_id",
+                    foreignField: "accountId",
+                    as: "myOrders"
                 })
-            },
+            });
+        }
 
-            {$unwind: this.mongoHelper.UnwindBuilder<Account>("admin")}
-        ]
+        if (include("inc_myParent")) {
+            stages.push(
+                {
+                    $lookup: this.mongoHelper.LookUpBuilder<AccountEntity, Parent>({
+                        from: "parents",
+                        //@ts-ignore
+                        localField: "student.parentId",
+                        foreignField: "_id",
+                        as: "myParent"
+                    })
+                },
+                {$unwind: this.mongoHelper.UnwindBuilder<AccountEntity>("myParent")}
+            );
+        }
+
+        return stages;
     }
 }
