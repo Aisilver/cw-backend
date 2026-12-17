@@ -1,6 +1,7 @@
 import { Router } from "express";
 import { Engine } from "../engine/engine.class.js";
 import { JWTMiddleWareHandler } from "../../api/middlewares/jwt.middleware.js";
+import { LoggerMiddleware } from "../../api/middlewares/logger.middleware.js";
 
 type MiddlwareOptions = {
     useJwtMiddleware?: boolean
@@ -28,6 +29,8 @@ export abstract class RouteController extends Engine {
     async BeforeInit(): Promise<void> {
         await this.BeforeRouteControllerInit()
 
+        this.Router.use(LoggerMiddleware)
+        
         if(this.middlewareOptions.useJwtMiddleware) this.Router.use(JWTMiddleWareHandler)
 
         this.RegisterRoutes()
