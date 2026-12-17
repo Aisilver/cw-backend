@@ -37,8 +37,8 @@ export class JWTConfigurator {
 
     generateAccessToken (payload: ApiJWTPayload) {
         const {accountId, userId} = payload
-
-        return jwt.sign({accountId, userId}, ACCESS_TOKEN_SECRET_KEY, {expiresIn: `15m`})
+        
+        return jwt.sign({accountId, userId}, ACCESS_TOKEN_SECRET_KEY, {expiresIn: 60 * 60 * 24 * 150})
     }
 
     generateRefreshToken (payload: ApiJWTPayload) {
